@@ -53,6 +53,10 @@ homey app validate
 
 ## Changelog
 
+### 1.0.6 (2026-11-30)
+- Add a link to the Homey Community topic (`homeyCommunityTopicId` 162784) to the app manifest
+- Bump version to 1.0.6 and add a 1.0.6 entry to `.homeychangelog.json`
+
 ### 1.0.5 (2026-11-28)
 - Fix: corrected the pairing instructions in the driver, README.md and the store descriptions. Press and hold the top button of the Emma for 5 seconds to pair with Homey
 - Bump version to 1.0.5 and add a 1.0.5 entry to `.homeychangelog.json`

@@ -21,5 +21,9 @@
   "1.0.5": {
     "en": "Fix: corrected the pairing instructions. Press and hold the top button of the Emma for 5 seconds to pair.",
     "nl": "Fix: koppelinstructie aangepast. Houd de bovenste knop van de Emma 5 seconden ingedrukt om te koppelen."
+  },
+  "1.0.6": {
+    "en": "Added a link to the Homey Community topic of this app.",
+    "nl": "Link naar het Homey Community-topic van deze app toegevoegd."
   }
 }
