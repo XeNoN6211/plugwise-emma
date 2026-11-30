@@ -1,6 +1,6 @@
 {
   "id": "nl.xenon62.plugwise",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "platforms": [
@@ -23,6 +23,7 @@
     "xlarge": "/assets/images/xlarge.png"
   },
   "brandColor": "#489fdf",
+  "homeyCommunityTopicId": 162784,
   "author": {
     "name": "Dennis Smink",
     "email": "dennissmink@gmail.com"
