@@ -1,6 +1,6 @@
 {
   "id": "nl.xenon62.plugwise",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "platforms": [
@@ -24,6 +24,13 @@
   },
   "brandColor": "#489fdf",
   "homeyCommunityTopicId": 162784,
+  "contributing": {
+    "donate": {
+      "paypal": {
+        "username": "PaulPersoon"
+      }
+    }
+  },
   "author": {
     "name": "Dennis Smink",
     "email": "dennissmink@gmail.com"

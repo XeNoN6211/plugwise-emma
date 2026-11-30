@@ -25,5 +25,9 @@
   "1.0.6": {
     "en": "Added a link to the Homey Community topic of this app.",
     "nl": "Link naar het Homey Community-topic van deze app toegevoegd."
+  },
+  "1.0.7": {
+    "en": "Added a PayPal donate button.",
+    "nl": "PayPal-donatieknop toegevoegd."
   }
 }
