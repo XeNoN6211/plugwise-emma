@@ -24,4 +24,7 @@ VEREISTEN
 - Een Homey met Zigbee (Homey Pro of een Homey Self-Hosted Server met een Zigbee-verbinding)
 - Homey-firmware 12.4.0 of nieuwer
 
+MET DANK AAN
+Gemaakt door Paul Persoon-van Klooster, gebaseerd op het oorspronkelijke werk van Dennis Smink.
+
 Plugwise en Emma zijn namen van hun respectievelijke eigenaren. Vragen of problemen? Meld ze dan op de GitHub-pagina van deze app.

@@ -29,5 +29,9 @@
   "1.0.7": {
     "en": "Added a PayPal donate button.",
     "nl": "PayPal-donatieknop toegevoegd."
+  },
+  "1.0.8": {
+    "en": "Updated the app credits: Paul Persoon-van Klooster is now the author, Dennis Smink is credited as original developer.",
+    "nl": "Credits van de app aangepast: Paul Persoon-van Klooster is nu de auteur, Dennis Smink staat vermeld als oorspronkelijke ontwikkelaar."
   }
 }

@@ -24,4 +24,7 @@ REQUIREMENTS
 - A Homey with Zigbee (Homey Pro or a Homey Self-Hosted Server with a Zigbee connection)
 - Homey firmware 12.4.0 or newer
 
+CREDITS
+Created by Paul Persoon-van Klooster, based on the original work by Dennis Smink.
+
 Plugwise and Emma are names of their respective owners. Questions or problems? Please report them on the GitHub page of this app.
