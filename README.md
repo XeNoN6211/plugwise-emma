@@ -53,6 +53,10 @@ homey app validate
 
 ## Changelog
 
+### 1.0.9 (2026-12-03)
+- Refresh `package-lock.json`: it now matches `package.json` (ESLint 9) and no longer contains the deprecated ESLint 7 packages (`inflight`, `glob` 7, `rimraf` 3)
+- Bump version to 1.0.9 and add a 1.0.9 entry to `.homeychangelog.json`
+
 ### 1.0.8 (2026-12-03)
 - Add credits to the store descriptions (`README.txt`, `README.nl.txt`)
 - Update the app credits: Paul Persoon-van Klooster is now the `author`, Dennis Smink is listed under `contributors.developers` as original developer
