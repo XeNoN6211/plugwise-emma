@@ -33,5 +33,9 @@
   "1.0.8": {
     "en": "Updated the app credits: Paul Persoon-van Klooster is now the author, Dennis Smink is credited as original developer.",
     "nl": "Credits van de app aangepast: Paul Persoon-van Klooster is nu de auteur, Dennis Smink staat vermeld als oorspronkelijke ontwikkelaar."
+  },
+  "1.0.9": {
+    "en": "Development tooling: removed the outdated package-lock.json and silenced npm audit and funding messages. No change to how the app works.",
+    "nl": "Ontwikkeltools: verouderde package-lock.json verwijderd en npm audit- en funding-meldingen uitgeschakeld. Geen verandering in de werking van de app."
   }
 }
