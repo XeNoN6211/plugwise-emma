@@ -33,5 +33,9 @@
   "1.0.8": {
     "en": "Updated the app credits: Paul Persoon-van Klooster is now the author, Dennis Smink is credited as original developer.",
     "nl": "Credits van de app aangepast: Paul Persoon-van Klooster is nu de auteur, Dennis Smink staat vermeld als oorspronkelijke ontwikkelaar."
+  },
+  "1.0.9": {
+    "en": "Development tooling: refreshed package-lock.json (ESLint 9, no more deprecated dev packages). No change to how the app works.",
+    "nl": "Ontwikkeltools: package-lock.json vernieuwd (ESLint 9, geen verouderde dev-pakketten meer). Geen verandering in de werking van de app."
   }
 }
