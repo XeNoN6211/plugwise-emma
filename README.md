@@ -35,9 +35,6 @@ Heating and cooling use separate setpoints, so switching modes will show the cor
 # Install dependencies
 npm install
 
-# Lint
-npm run lint
-
 # Build (compose driver manifests)
 homey app build
 
@@ -55,6 +52,7 @@ homey app validate
 
 ### 1.0.9 (2026-12-03)
 - Remove the outdated `package-lock.json` (it still pinned ESLint 7) and ignore it in `.gitignore`, so `npm install` resolves fresh dependencies
+- Remove ESLint (`eslint.config.js`, the `lint` script and the `eslint` dev dependency): it is only a development helper, not needed to run or publish the app
 - Add `.npmrc` with `audit=false` and `fund=false` to silence the npm audit and funding messages on install
 - Bump version to 1.0.9 and add a 1.0.9 entry to `.homeychangelog.json`
 

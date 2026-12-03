@@ -2,12 +2,8 @@
   "name": "nl.xenon62.plugwise",
   "version": "1.0.9",
   "main": "app.js",
-  "scripts": {
-    "lint": "eslint ."
-  },
   "devDependencies": {
-    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
-    "eslint": "^9.0.0"
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12"
   },
   "dependencies": {
     "homey-zigbeedriver": "^2.2.17",
