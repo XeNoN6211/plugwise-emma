@@ -1,6 +1,6 @@
 {
   "id": "nl.xenon62.plugwise",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "platforms": [
@@ -32,14 +32,14 @@
     }
   },
   "author": {
-    "name": "Dennis Smink",
-    "email": "dennissmink@gmail.com"
+    "name": "Paul Persoon-van Klooster",
+    "email": "paul@paulendiana.nl"
   },
   "contributors": {
     "developers": [
       {
-        "name": "Paul Persoon-van Klooster",
-        "email": "paul@paulendiana.nl"
+        "name": "Dennis Smink",
+        "email": "dennissmink@gmail.com"
       }
     ]
   }

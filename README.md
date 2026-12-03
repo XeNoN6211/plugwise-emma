@@ -53,6 +53,10 @@ homey app validate
 
 ## Changelog
 
+### 1.0.8 (2026-12-03)
+- Update the app credits: Paul Persoon-van Klooster is now the `author`, Dennis Smink is listed under `contributors.developers` as original developer
+- Bump version to 1.0.8 and add a 1.0.8 entry to `.homeychangelog.json`
+
 ### 1.0.7 (2026-11-30)
 - Add a PayPal donate button (`contributing.donate.paypal`) to the app manifest
 - Bump version to 1.0.7 and add a 1.0.7 entry to `.homeychangelog.json`
@@ -97,5 +101,5 @@ homey app validate
 
 ## Authors
 
-- Dennis Smink
-- Paul Persoon-van Klooster
+- Paul Persoon-van Klooster (author)
+- Dennis Smink (original developer)
