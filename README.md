@@ -16,7 +16,7 @@ The Emma is a smart wired thermostat that connects via Zigbee and controls your 
 - **Current temperature** - Read the room temperature from the built-in sensor
 - **Humidity** - Read relative humidity
 - **Thermostat mode** - Switch between Off, Heat, and Cool
-- **Battery level** - Monitor battery percentage. Wired units without a battery (powered via OpenTherm) automatically hide this capability instead of showing 0%
+- **Battery level** - Monitor battery percentage. Wired units without a battery (powered via OpenTherm) automatically hide this capability instead of showing 0%. If your Emma has no batteries but still shows a level, turn on `Hide battery level` in the device settings
 - **Temperature calibration** - Adjust the temperature sensor offset (-2.5 to +2.5 °C)
 
 Heating and cooling use separate setpoints, so switching modes will show the corresponding target temperature.
@@ -52,6 +52,11 @@ homey app validate
 ```
 
 ## Changelog
+
+### 1.0.11 (2026-12-16)
+- Add the device setting `Hide battery level` for an Emma that has no batteries but still reports a battery level (for example 60%). When it is on, the battery capability is removed and stays hidden
+- Log the raw battery attributes of the Emma, so a wrong battery level is easy to diagnose
+- Bump version to 1.0.11 and add a 1.0.11 entry to `.homeychangelog.json`
 
 ### 1.0.10 (2026-12-16)
 - Driver images (75x75, 500x500, 1000x1000): Emma photo on a white background, as the Homey App Store guidelines require

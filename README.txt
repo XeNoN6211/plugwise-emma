@@ -10,7 +10,7 @@ FEATURES
 - Current temperature, read from the built-in sensor
 - Relative humidity
 - Thermostat mode: Off, Heat or Cool. Heating and cooling use separate setpoints, so the target temperature changes when you switch modes.
-- Battery level, only for units that actually have a battery. A wired Emma that is powered through OpenTherm has no battery, so the battery level is hidden instead of showing 0%.
+- Battery level, only for units that actually have a battery. A wired Emma that is powered through OpenTherm has no battery, so the battery level is hidden instead of showing 0%. If your Emma has no batteries but still shows a level, turn on "Hide battery level" in the device settings.
 - Temperature calibration: correct the temperature sensor with an offset of -2.5 to +2.5 degrees Celsius (in the device settings)
 
 HOW TO ADD YOUR EMMA
