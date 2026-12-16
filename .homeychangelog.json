@@ -37,5 +37,9 @@
   "1.0.9": {
     "en": "Development tooling: refreshed package-lock.json (ESLint 9, no more deprecated dev packages). No change to how the app works.",
     "nl": "Ontwikkeltools: package-lock.json vernieuwd (ESLint 9, geen verouderde dev-pakketten meer). Geen verandering in de werking van de app."
+  },
+  "1.0.10": {
+    "en": "Images and icons now follow the Homey App Store guidelines: driver images on a white background, a separate driver icon, and the icons on a 960x960 canvas.",
+    "nl": "Afbeeldingen en iconen volgen nu de richtlijnen van de Homey App Store: driverafbeeldingen op een witte achtergrond, een eigen driver-icoon en iconen op een canvas van 960x960."
   }
 }

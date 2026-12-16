@@ -53,6 +53,14 @@ homey app validate
 
 ## Changelog
 
+### 1.0.10 (2026-12-16)
+- Driver images (75x75, 500x500, 1000x1000): Emma photo on a white background, as the Homey App Store guidelines require
+- Add a separate driver icon: a line drawing of the Emma, different from the app icon
+- Set both icons to a 960x960 canvas
+- Sync the generated root `app.json` with the driver manifest (it still listed `measure_battery` and the AA batteries)
+- Replace the Athom boilerplate in `CONTRIBUTING.md` with project-specific notes and set the contact in `CODE_OF_CONDUCT.md` to this project
+- Bump version to 1.0.10 and add a 1.0.10 entry to `.homeychangelog.json`
+
 ### 1.0.9 (2026-12-03)
 - Refresh `package-lock.json`: it now matches `package.json` (ESLint 9) and no longer contains the deprecated ESLint 7 packages (`inflight`, `glob` 7, `rimraf` 3)
 - Bump version to 1.0.9 and add a 1.0.9 entry to `.homeychangelog.json`
