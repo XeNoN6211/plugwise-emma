@@ -53,6 +53,10 @@ homey app validate
 
 ## Changelog
 
+### 1.0.12 (2026-12-16)
+- Upgrade ESLint from 9 to 10 (ESLint 9 is no longer supported and npm showed a deprecation warning). Run `npm install` once to refresh `package-lock.json`
+- Bump version to 1.0.12 and add a 1.0.12 entry to `.homeychangelog.json`
+
 ### 1.0.11 (2026-12-16)
 - Add the device setting `Hide battery level` for an Emma that has no batteries but still reports a battery level (for example 60%). When it is on, the battery capability is removed and stays hidden
 - Log the raw battery attributes of the Emma, so a wrong battery level is easy to diagnose
