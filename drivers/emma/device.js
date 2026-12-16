@@ -195,7 +195,14 @@ class EmmaDevice extends ZigBeeDevice {
   // a wired unit never shows "battery empty" while pairing. It is only added when
   // the device reports a real battery, and removed again from older pairings
   // that still have it.
-  async _updateBatterySupport() {
+  // Some units report a battery level although they have no batteries. For those,
+  // the device setting "hide_battery" removes the capability and keeps it away.
+  async _updateBatterySupport(hideBattery = this.getSetting('hide_battery')) {
+    if (hideBattery) {
+      await this._removeBatteryCapability('hidden in the device settings');
+      return;
+    }
+
     let attrs;
     try {
       const endpoint = this.getClusterEndpoint(CLUSTER.POWER_CONFIGURATION);
@@ -213,16 +220,14 @@ class EmmaDevice extends ZigBeeDevice {
       return;
     }
 
+    this.log('Battery attributes', attrs);
     const percentage = parseBatteryPercentage(attrs.batteryPercentageRemaining);
     const voltage = attrs.batteryVoltage;
     const hasVoltage = typeof voltage === 'number' && voltage > 0 && voltage < 255;
     const hasBattery = (percentage !== null && percentage > 0) || hasVoltage;
 
     if (!hasBattery) {
-      if (this.hasCapability('measure_battery')) {
-        this.log('No battery reported (wired power), removing measure_battery');
-        await this.removeCapability('measure_battery');
-      }
+      await this._removeBatteryCapability('no battery reported (wired power)');
       return;
     }
 
@@ -237,6 +242,14 @@ class EmmaDevice extends ZigBeeDevice {
     if (percentage !== null) {
       await this.setCapabilityValue('measure_battery', percentage);
     }
+  }
+
+  async _removeBatteryCapability(reason) {
+    if (!this.hasCapability('measure_battery')) return;
+    this.log(`Removing measure_battery: ${reason}`);
+    await this.removeCapability('measure_battery');
+    // Allow the capability to be registered again when it is shown later.
+    this._batteryRegistered = false;
   }
 
   _configureReporting() {
@@ -355,6 +368,11 @@ class EmmaDevice extends ZigBeeDevice {
   }
 
   async onSettings({ newSettings, changedKeys }) {
+    if (changedKeys.includes('hide_battery')) {
+      this._updateBatterySupport(newSettings.hide_battery)
+        .catch((err) => this.error('Failed to update battery support', err));
+    }
+
     if (changedKeys.includes('temperature_calibration')) {
       try {
         await this._getThermostatCluster().writeAttributes({

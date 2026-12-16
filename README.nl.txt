@@ -11,6 +11,7 @@ FUNCTIES
 - Relatieve luchtvochtigheid
 - Thermostaatmodus: Uit, Verwarmen of Koelen. Verwarmen en koelen hebben aparte setpoints, dus de gewenste temperatuur verandert als je van modus wisselt.
 - Batterijniveau, alleen voor apparaten die echt een batterij hebben. Een bedrade Emma die via OpenTherm gevoed wordt, heeft geen batterij. Het batterijniveau wordt dan verborgen in plaats van 0% te tonen. Heeft je Emma geen batterijen maar toont hij toch een niveau, zet dan "Batterijniveau verbergen" aan bij de apparaatinstellingen.
+- Weer op het scherm: toon een buitentemperatuur en weericoon met een Flow-kaart
 - Temperatuurcalibratie: corrigeer de temperatuursensor met een afwijking van -2,5 tot +2,5 graden Celsius (bij de apparaatinstellingen)
 
 JE EMMA TOEVOEGEN
