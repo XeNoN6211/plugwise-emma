@@ -2,6 +2,13 @@
 
 const { ZigBeeDevice } = require('homey-zigbeedriver');
 const { CLUSTER } = require('zigbee-clusters');
+const { WEATHER_ICONS } = require('../../lib/PlugwiseThermostatCluster');
+
+// The Emma drops the outdoor temperature 60 minutes after the last write.
+// The app re-sends the last values on this interval, for at most OUTDOOR_KEEP_MS
+// after the last Flow call, so the display goes blank if nothing updates it anymore.
+const OUTDOOR_RESEND_MS = 30 * 60 * 1000;
+const OUTDOOR_KEEP_MS = 3 * 60 * 60 * 1000;
 
 const SYSTEM_MODE = {
   off: 0,
@@ -188,14 +195,7 @@ class EmmaDevice extends ZigBeeDevice {
   // a wired unit never shows "battery empty" while pairing. It is only added when
   // the device reports a real battery, and removed again from older pairings
   // that still have it.
-  // Some units report a battery level although they have no batteries. For those,
-  // the device setting "hide_battery" removes the capability and keeps it away.
-  async _updateBatterySupport(hideBattery = this.getSetting('hide_battery')) {
-    if (hideBattery) {
-      await this._removeBatteryCapability('hidden in the device settings');
-      return;
-    }
-
+  async _updateBatterySupport() {
     let attrs;
     try {
       const endpoint = this.getClusterEndpoint(CLUSTER.POWER_CONFIGURATION);
@@ -213,14 +213,16 @@ class EmmaDevice extends ZigBeeDevice {
       return;
     }
 
-    this.log('Battery attributes', attrs);
     const percentage = parseBatteryPercentage(attrs.batteryPercentageRemaining);
     const voltage = attrs.batteryVoltage;
     const hasVoltage = typeof voltage === 'number' && voltage > 0 && voltage < 255;
     const hasBattery = (percentage !== null && percentage > 0) || hasVoltage;
 
     if (!hasBattery) {
-      await this._removeBatteryCapability('no battery reported (wired power)');
+      if (this.hasCapability('measure_battery')) {
+        this.log('No battery reported (wired power), removing measure_battery');
+        await this.removeCapability('measure_battery');
+      }
       return;
     }
 
@@ -235,14 +237,6 @@ class EmmaDevice extends ZigBeeDevice {
     if (percentage !== null) {
       await this.setCapabilityValue('measure_battery', percentage);
     }
-  }
-
-  async _removeBatteryCapability(reason) {
-    if (!this.hasCapability('measure_battery')) return;
-    this.log(`Removing measure_battery: ${reason}`);
-    await this.removeCapability('measure_battery');
-    // Allow the capability to be registered again when it is shown later.
-    this._batteryRegistered = false;
   }
 
   _configureReporting() {
@@ -317,12 +311,50 @@ class EmmaDevice extends ZigBeeDevice {
     }
   }
 
-  async onSettings({ newSettings, changedKeys }) {
-    if (changedKeys.includes('hide_battery')) {
-      this._updateBatterySupport(newSettings.hide_battery)
-        .catch((err) => this.error('Failed to update battery support', err));
+  /**
+   * Show an outdoor temperature and weather icon on the Emma's home screen.
+   * @param {number} temperature °C, -50 to 50
+   * @param {string} icon one of the keys of WEATHER_ICONS
+   */
+  async setOutdoorWeather(temperature, icon) {
+    if (typeof temperature !== 'number' || !Number.isFinite(temperature)) {
+      throw new Error('Invalid outdoor temperature');
     }
+    if (!Object.prototype.hasOwnProperty.call(WEATHER_ICONS, icon)) {
+      throw new Error(`Unknown weather icon: ${icon}`);
+    }
+    const value = Math.round(Math.min(50, Math.max(-50, temperature)) * 100);
+    this._outdoor = { value, icon, ts: Date.now() };
+    await this._writeOutdoorWeather();
+    this._scheduleOutdoorResend();
+  }
 
+  async _writeOutdoorWeather() {
+    if (!this._outdoor) return;
+    // Both attributes are Plugwise-specific (same manufacturer code), so one write frame.
+    await this._getThermostatCluster().writeAttributes({
+      plugwiseOutdoorTemp: this._outdoor.value,
+      plugwiseWeatherIcon: this._outdoor.icon,
+    });
+  }
+
+  _scheduleOutdoorResend() {
+    if (this._outdoorTimer) this.homey.clearInterval(this._outdoorTimer);
+    this._outdoorTimer = this.homey.setInterval(() => {
+      if (!this._outdoor || Date.now() - this._outdoor.ts > OUTDOOR_KEEP_MS) {
+        this.homey.clearInterval(this._outdoorTimer);
+        this._outdoorTimer = null;
+        return;
+      }
+      this._writeOutdoorWeather().catch((err) => this.error('Failed to re-send outdoor weather', err));
+    }, OUTDOOR_RESEND_MS);
+  }
+
+  onDeleted() {
+    if (this._outdoorTimer) this.homey.clearInterval(this._outdoorTimer);
+  }
+
+  async onSettings({ newSettings, changedKeys }) {
     if (changedKeys.includes('temperature_calibration')) {
       try {
         await this._getThermostatCluster().writeAttributes({
