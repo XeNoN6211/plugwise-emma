@@ -9,6 +9,7 @@ The Emma is a smart wired thermostat that connects via Zigbee and controls your 
 | Device | Model | Connection |
 |--------|-------|------------|
 | Emma Wired (Pro / Essential) | 170-01 | Zigbee |
+| Emma Wireless                | 170-01 | Zigbee |
 
 ## Features
 
