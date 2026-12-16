@@ -45,5 +45,9 @@
   "1.0.11": {
     "en": "New device setting 'Hide battery level' for an Emma that has no batteries but still shows a battery level.",
     "nl": "Nieuwe apparaatinstelling 'Batterijniveau verbergen' voor een Emma zonder batterijen die toch een batterijniveau toont."
+  },
+  "1.0.12": {
+    "en": "Development tooling: upgraded ESLint to version 10. No change to how the app works.",
+    "nl": "Ontwikkeltools: ESLint bijgewerkt naar versie 10. Geen verandering in de werking van de app."
   }
 }
