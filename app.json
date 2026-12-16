@@ -47,8 +47,7 @@
         "target_temperature",
         "measure_temperature",
         "measure_humidity",
-        "thermostat_mode",
-        "measure_battery"
+        "thermostat_mode"
       ],
       "capabilitiesOptions": {
         "target_temperature": {
@@ -85,12 +84,6 @@
       "images": {
         "small": "/drivers/emma/assets/images/small.png",
         "large": "/drivers/emma/assets/images/large.png"
-      },
-      "energy": {
-        "batteries": [
-          "AA",
-          "AA"
-        ]
       },
       "zigbee": {
         "manufacturerName": "Plugwise",
