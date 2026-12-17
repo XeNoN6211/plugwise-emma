@@ -49,5 +49,9 @@
   "1.0.12": {
     "en": "Development tooling: upgraded ESLint to version 10. No change to how the app works.",
     "nl": "Ontwikkeltools: ESLint bijgewerkt naar versie 10. Geen verandering in de werking van de app."
+  },
+  "1.1.0": {
+    "en": "New Flow card 'Show [temperature] °C and [icon] on the display': show an outdoor temperature and a weather icon on the Emma display. Thanks to henisa for this contribution!",
+    "nl": "Nieuwe Flow-kaart 'Toon [temperatuur] °C en [icoon] op het scherm': toon een buitentemperatuur en een weericoon op het scherm van de Emma. Met dank aan henisa voor deze bijdrage!"
   }
 }
