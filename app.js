@@ -10,7 +10,7 @@ Cluster.addCluster(PlugwiseThermostatCluster);
 
 module.exports = class PlugwiseApp extends Homey.App {
 
-  async onInit() {
+  onInit() {
     this.log('Plugwise app has been initialized');
   }
 
