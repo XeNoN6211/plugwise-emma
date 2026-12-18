@@ -1,18 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
-  <!-- Emma Wired: round thermostat body -->
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
   <circle cx="480" cy="480" r="440" fill="none" stroke="#000" stroke-width="40"/>
-  <!-- Display -->
   <rect x="200" y="330" width="560" height="300" rx="110" ry="110" fill="none" stroke="#000" stroke-width="32"/>
-  <!-- Wordmark line above the display -->
-  <line x1="400" y1="230" x2="560" y2="230" stroke="#000" stroke-width="28" stroke-linecap="round"/>
-  <!-- Reading line and small value line inside the display -->
-  <line x1="300" y1="450" x2="560" y2="450" stroke="#000" stroke-width="32" stroke-linecap="round"/>
-  <line x1="300" y1="530" x2="440" y2="530" stroke="#000" stroke-width="28" stroke-linecap="round"/>
-  <!-- Plus and minus buttons -->
-  <line x1="640" y1="410" x2="700" y2="410" stroke="#000" stroke-width="26" stroke-linecap="round"/>
-  <line x1="670" y1="380" x2="670" y2="440" stroke="#000" stroke-width="26" stroke-linecap="round"/>
-  <line x1="640" y1="560" x2="700" y2="560" stroke="#000" stroke-width="26" stroke-linecap="round"/>
-  <!-- Base mark below the display -->
-  <line x1="420" y1="740" x2="540" y2="740" stroke="#000" stroke-width="28" stroke-linecap="round"/>
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="28">
+    <path d="M400 230 H560"/>
+    <path d="M300 450 H560"/>
+    <path d="M300 530 H440"/>
+    <path d="M640 410 H700 M670 380 V440"/>
+    <path d="M640 560 H700"/>
+    <path d="M420 740 H540"/>
+  </g>
 </svg>
