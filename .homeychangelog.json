@@ -57,5 +57,9 @@
   "1.1.1": {
     "en": "New app icon: a round Emma with display, temperature and flame.",
     "nl": "Nieuw app-icoon: een ronde Emma met scherm, temperatuur en vlam."
+  },
+  "1.1.2": {
+    "en": "App and device icons now share the same style: same ring, display and line thickness.",
+    "nl": "App- en apparaat-icoon hebben nu dezelfde stijl: dezelfde ring, hetzelfde scherm en dezelfde lijndikte."
   }
 }
