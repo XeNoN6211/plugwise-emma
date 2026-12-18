@@ -1,19 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
-  <!-- Emma thermostat: round body -->
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
   <circle cx="480" cy="480" r="440" fill="none" stroke="#000" stroke-width="40"/>
-  <!-- Display -->
-  <rect x="170" y="290" width="620" height="380" rx="130" ry="130" fill="none" stroke="#000" stroke-width="32"/>
-  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Temperature reading "19" -->
-    <g stroke-width="38">
-      <path d="M300 400 L350 370 L350 580"/>
-      <circle cx="465" cy="440" r="55"/>
-      <path d="M520 440 C520 520 490 570 440 585"/>
-    </g>
-    <!-- Flame (heating) -->
-    <path stroke-width="26" d="M650 585 C615 565 610 525 635 490 C640 515 655 520 662 505 C670 480 662 450 645 425 C690 440 710 490 700 535 C696 560 678 580 650 585 Z"/>
-    <!-- Wordmark line above the display -->
-    <path stroke-width="28" d="M410 210 H550"/>
+  <rect x="200" y="330" width="560" height="300" rx="110" ry="110" fill="none" stroke="#000" stroke-width="32"/>
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="28">
+    <path d="M400 230 H560"/>
+    <path d="M330 440 L370 418 L370 560"/>
+    <circle cx="455" cy="470" r="42"/>
+    <path d="M497 470 C497 530 475 562 438 572"/>
+    <path d="M585 545 C560 530 556 502 573 478 C577 497 588 500 593 489 C598 470 593 450 581 435 C613 446 626 481 619 512 C616 530 604 542 585 545 Z"/>
+    <path d="M420 740 H540"/>
   </g>
 </svg>

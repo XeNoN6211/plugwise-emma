@@ -55,6 +55,10 @@ homey app validate
 
 ## Changelog
 
+### 1.1.2 (2026-12-18)
+
+- App and device icons now share the same style (same ring, display and line thickness)
+
 ### 1.1.1 (2026-12-18)
 
 - New app icon: a round Emma with display, temperature and flame
