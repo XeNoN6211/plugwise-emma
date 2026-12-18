@@ -53,5 +53,9 @@
   "1.1.0": {
     "en": "New Flow card 'Show [temperature] °C and [icon] on the display': show an outdoor temperature and a weather icon on the Emma display. Thanks to henisa for this contribution!",
     "nl": "Nieuwe Flow-kaart 'Toon [temperatuur] °C en [icoon] op het scherm': toon een buitentemperatuur en een weericoon op het scherm van de Emma. Met dank aan henisa voor deze bijdrage!"
+  },
+  "1.1.1": {
+    "en": "New app icon: a round Emma with display, temperature and flame.",
+    "nl": "Nieuw app-icoon: een ronde Emma met scherm, temperatuur en vlam."
   }
 }
