@@ -26,6 +26,6 @@ VEREISTEN
 - Homey-firmware 12.4.0 of nieuwer
 
 MET DANK AAN
-Gemaakt door Paul Persoon-van Klooster, gebaseerd op het oorspronkelijke werk van Dennis Smink.
+Gemaakt door Paul Persoon-van Klooster, gebaseerd op het oorspronkelijke werk van Dennis Smink. Buitenweer op het scherm is een bijdrage van Henry (henisa).
 
 Plugwise en Emma zijn namen van hun respectievelijke eigenaren. Vragen of problemen? Meld ze dan op de GitHub-pagina van deze app.

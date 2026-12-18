@@ -26,6 +26,6 @@ REQUIREMENTS
 - Homey firmware 12.4.0 or newer
 
 CREDITS
-Created by Paul Persoon-van Klooster, based on the original work by Dennis Smink.
+Created by Paul Persoon-van Klooster, based on the original work by Dennis Smink. Outdoor weather on the display contributed by Henry (henisa).
 
 Plugwise and Emma are names of their respective owners. Questions or problems? Please report them on the GitHub page of this app.

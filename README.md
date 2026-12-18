@@ -131,3 +131,4 @@ homey app validate
 
 - Paul Persoon-van Klooster (author)
 - Dennis Smink (original developer)
+- Henry (henisa), outdoor weather on the display
