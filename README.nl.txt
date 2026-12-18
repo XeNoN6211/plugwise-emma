@@ -13,6 +13,7 @@ FUNCTIES
 - Batterijniveau, alleen voor apparaten die echt een batterij hebben. Een bedrade Emma die via OpenTherm gevoed wordt, heeft geen batterij. Het batterijniveau wordt dan verborgen in plaats van 0% te tonen. Heeft je Emma geen batterijen maar toont hij toch een niveau, zet dan "Batterijniveau verbergen" aan bij de apparaatinstellingen.
 - Weer op het scherm: toon een buitentemperatuur en weericoon met een Flow-kaart
 - Temperatuurcalibratie: corrigeer de temperatuursensor met een afwijking van -2,5 tot +2,5 graden Celsius (bij de apparaatinstellingen)
+- Warmtevraag: zie of de Emma nu om warmte of koeling vraagt, met Flow-kaarten voor als dat begint en stopt
 
 JE EMMA TOEVOEGEN
 1. Ga in de Homey-app naar Apparaten, dan Apparaat toevoegen, en kies Plugwise.

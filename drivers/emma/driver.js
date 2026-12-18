@@ -10,6 +10,11 @@ class EmmaDriver extends Homey.Driver {
         await device.setOutdoorWeather(temperature, icon);
       });
 
+    this.homey.flow.getConditionCard('is_heating')
+      .registerRunListener(({ device }) => device.isHeating());
+    this.homey.flow.getConditionCard('is_cooling')
+      .registerRunListener(({ device }) => device.isCooling());
+
     this.log('EmmaDriver has been initialized');
   }
 

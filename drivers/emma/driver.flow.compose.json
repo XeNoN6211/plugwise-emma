@@ -1,4 +1,57 @@
 {
+  "triggers": [
+    {
+      "id": "heat_demand_started",
+      "title": {
+        "en": "Started asking for heat",
+        "nl": "Begint warmte te vragen"
+      }
+    },
+    {
+      "id": "heat_demand_stopped",
+      "title": {
+        "en": "Stopped asking for heat",
+        "nl": "Stopt met warmte vragen"
+      }
+    },
+    {
+      "id": "running_state_changed",
+      "title": {
+        "en": "Heat demand changed",
+        "nl": "Warmtevraag is veranderd"
+      },
+      "tokens": [
+        {
+          "name": "state",
+          "type": "string",
+          "title": {
+            "en": "State",
+            "nl": "Toestand"
+          },
+          "example": {
+            "en": "heating",
+            "nl": "heating"
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "is_heating",
+      "title": {
+        "en": "Is !{{|not}} asking for heat",
+        "nl": "Vraagt !{{|geen}} warmte"
+      }
+    },
+    {
+      "id": "is_cooling",
+      "title": {
+        "en": "Is !{{|not}} asking for cooling",
+        "nl": "Vraagt !{{|geen}} koeling"
+      }
+    }
+  ],
   "actions": [
     {
       "id": "set_outdoor_weather",
