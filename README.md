@@ -55,6 +55,10 @@ homey app validate
 
 ## Changelog
 
+### 1.1.1 (2026-12-18)
+
+- New app icon: a round Emma with display, temperature and flame
+
 ### 1.1.0 (2026-12-16)
 - New Flow card `Show [temperature] °C and [icon] on the display`: writes the Plugwise attributes 0x0050 (outdoor temperature) and 0x0048 (weather icon), manufacturer code 0x1172, as defined in zigbee-herdsman-converters for model 170-01. The Emma clears the value after 60 minutes, so the app re-sends it every 30 minutes for up to 3 hours
 - Bump version to 1.1.0 and add a 1.1.0 entry to `.homeychangelog.json`
