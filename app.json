@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "nl.xenon62.plugwise",
-  "version": "1.0.12",
+  "version": "1.1.0",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "platforms": [
@@ -35,6 +35,144 @@
   "author": {
     "name": "Paul Persoon-van Klooster",
     "email": "paul@paulendiana.nl"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "Dennis Smink",
+        "email": "dennissmink@gmail.com"
+      },
+      {
+        "name": "Henry (henisa)"
+      }
+    ]
+  },
+  "flow": {
+    "actions": [
+      {
+        "id": "set_outdoor_weather",
+        "title": {
+          "en": "Show outdoor weather on the display",
+          "nl": "Toon het weer buiten op het scherm"
+        },
+        "titleFormatted": {
+          "en": "Show [[temperature]] °C and [[icon]] on the display",
+          "nl": "Toon [[temperature]] °C en [[icon]] op het scherm"
+        },
+        "hint": {
+          "en": "The Emma clears the outdoor temperature after 60 minutes. The app re-sends the last value every 30 minutes for up to 3 hours; run this card at least every few hours.",
+          "nl": "De Emma wist de buitentemperatuur na 60 minuten. De app stuurt de laatste waarde elke 30 minuten opnieuw, tot 3 uur lang; voer deze kaart minstens om de paar uur uit."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=emma"
+          },
+          {
+            "type": "number",
+            "name": "temperature",
+            "min": -50,
+            "max": 50,
+            "step": 0.1,
+            "placeholder": {
+              "en": "Temperature",
+              "nl": "Temperatuur"
+            }
+          },
+          {
+            "type": "dropdown",
+            "name": "icon",
+            "values": [
+              {
+                "id": "clear_day",
+                "title": {
+                  "en": "Clear (day)",
+                  "nl": "Helder (dag)"
+                }
+              },
+              {
+                "id": "clear_night",
+                "title": {
+                  "en": "Clear (night)",
+                  "nl": "Helder (nacht)"
+                }
+              },
+              {
+                "id": "scattered_clouds",
+                "title": {
+                  "en": "Scattered clouds",
+                  "nl": "Lichte bewolking"
+                }
+              },
+              {
+                "id": "broken_clouds",
+                "title": {
+                  "en": "Broken clouds",
+                  "nl": "Gebroken bewolking"
+                }
+              },
+              {
+                "id": "cloudy_day",
+                "title": {
+                  "en": "Cloudy (day)",
+                  "nl": "Bewolkt (dag)"
+                }
+              },
+              {
+                "id": "cloudy_night",
+                "title": {
+                  "en": "Cloudy (night)",
+                  "nl": "Bewolkt (nacht)"
+                }
+              },
+              {
+                "id": "mist",
+                "title": {
+                  "en": "Mist",
+                  "nl": "Mist"
+                }
+              },
+              {
+                "id": "rain_day",
+                "title": {
+                  "en": "Rain (day)",
+                  "nl": "Regen (dag)"
+                }
+              },
+              {
+                "id": "rain_night",
+                "title": {
+                  "en": "Rain (night)",
+                  "nl": "Regen (nacht)"
+                }
+              },
+              {
+                "id": "shower_rain",
+                "title": {
+                  "en": "Showers",
+                  "nl": "Buien"
+                }
+              },
+              {
+                "id": "thunderstorm",
+                "title": {
+                  "en": "Thunderstorm",
+                  "nl": "Onweer"
+                }
+              },
+              {
+                "id": "snow",
+                "title": {
+                  "en": "Snow",
+                  "nl": "Sneeuw"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   "drivers": [
     {
@@ -150,13 +288,5 @@
       ],
       "id": "emma"
     }
-  ],
-  "contributors": {
-    "developers": [
-      {
-        "name": "Dennis Smink",
-        "email": "dennissmink@gmail.com"
-      }
-    ]
-  }
+  ]
 }
