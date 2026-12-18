@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "nl.xenon62.plugwise",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "platforms": [
@@ -48,6 +48,94 @@
     ]
   },
   "flow": {
+    "triggers": [
+      {
+        "id": "heat_demand_started",
+        "title": {
+          "en": "Started asking for heat",
+          "nl": "Begint warmte te vragen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=emma"
+          }
+        ]
+      },
+      {
+        "id": "heat_demand_stopped",
+        "title": {
+          "en": "Stopped asking for heat",
+          "nl": "Stopt met warmte vragen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=emma"
+          }
+        ]
+      },
+      {
+        "id": "running_state_changed",
+        "title": {
+          "en": "Heat demand changed",
+          "nl": "Warmtevraag is veranderd"
+        },
+        "tokens": [
+          {
+            "name": "state",
+            "type": "string",
+            "title": {
+              "en": "State",
+              "nl": "Toestand"
+            },
+            "example": {
+              "en": "heating",
+              "nl": "heating"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=emma"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "is_heating",
+        "title": {
+          "en": "Is !{{|not}} asking for heat",
+          "nl": "Vraagt !{{|geen}} warmte"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=emma"
+          }
+        ]
+      },
+      {
+        "id": "is_cooling",
+        "title": {
+          "en": "Is !{{|not}} asking for cooling",
+          "nl": "Vraagt !{{|geen}} koeling"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=emma"
+          }
+        ]
+      }
+    ],
     "actions": [
       {
         "id": "set_outdoor_weather",
@@ -185,7 +273,8 @@
         "target_temperature",
         "measure_temperature",
         "measure_humidity",
-        "thermostat_mode"
+        "thermostat_mode",
+        "emma_running_state"
       ],
       "capabilitiesOptions": {
         "target_temperature": {
@@ -288,5 +377,45 @@
       ],
       "id": "emma"
     }
-  ]
+  ],
+  "capabilities": {
+    "emma_running_state": {
+      "type": "enum",
+      "title": {
+        "en": "Heat demand",
+        "nl": "Warmtevraag"
+      },
+      "desc": {
+        "en": "What the Emma is asking for right now",
+        "nl": "Waar de Emma nu om vraagt"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/heat_demand.svg",
+      "values": [
+        {
+          "id": "idle",
+          "title": {
+            "en": "Idle",
+            "nl": "Geen vraag"
+          }
+        },
+        {
+          "id": "heating",
+          "title": {
+            "en": "Heating",
+            "nl": "Verwarmen"
+          }
+        },
+        {
+          "id": "cooling",
+          "title": {
+            "en": "Cooling",
+            "nl": "Koelen"
+          }
+        }
+      ]
+    }
+  }
 }

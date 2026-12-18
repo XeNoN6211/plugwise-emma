@@ -10,6 +10,10 @@ const { WEATHER_ICONS } = require('../../lib/PlugwiseThermostatCluster');
 const OUTDOOR_RESEND_MS = 30 * 60 * 1000;
 const OUTDOOR_KEEP_MS = 3 * 60 * 60 * 1000;
 
+// Safety net next to attribute reporting: read the heat demand every few minutes
+// (wired units only, a battery unit sleeps).
+const POLL_MS = 5 * 60 * 1000;
+
 const SYSTEM_MODE = {
   off: 0,
   auto: 1,
@@ -53,6 +57,24 @@ function parseBatteryPercentage(value) {
   return Math.min(100, Math.round(value / 2));
 }
 
+// thermostatRunningState is a bitmap: bit 0 = heat, bit 1 = cool (plus 2nd stages).
+function parseRunningState(value) {
+  let heat = false;
+  let cool = false;
+  if (typeof value === 'number') {
+    heat = (value & 0x09) !== 0;
+    cool = (value & 0x12) !== 0;
+  } else if (value && typeof value === 'object') {
+    heat = !!(value.heat || value.heat2);
+    cool = !!(value.cool || value.cool2);
+  } else {
+    return null;
+  }
+  if (heat) return 'heating';
+  if (cool) return 'cooling';
+  return 'idle';
+}
+
 const REPORTING_OPTS = {
   getOnStart: true,
   getOnOnline: true,
@@ -65,11 +87,18 @@ class EmmaDevice extends ZigBeeDevice {
 
     this._currentMode = 'heat';
 
+    // Pairings from before this version miss the heat demand capability.
+    if (!this.hasCapability('emma_running_state')) {
+      await this.addCapability('emma_running_state')
+        .catch((err) => this.error('Failed to add emma_running_state', err));
+    }
+
     // Register all capabilities synchronously (no awaiting Zigbee calls)
     this._registerTargetTemperature();
     this._registerMeasureTemperature();
     this._registerMeasureHumidity();
     this._registerThermostatMode();
+    this._registerRunningState();
 
     // Configure attribute reporting in the background (don't block init)
     this._configureReporting();
@@ -78,7 +107,10 @@ class EmmaDevice extends ZigBeeDevice {
     this._readInitialState().catch((err) => this.error('Failed to read initial state', err));
 
     // Add the battery capability only on units that really have a battery
-    this._updateBatterySupport().catch((err) => this.error('Failed to update battery support', err));
+    // Polling depends on the battery check (a battery unit is not polled).
+    this._updateBatterySupport()
+      .catch((err) => this.error('Failed to update battery support', err))
+      .then(() => this._startPolling());
   }
 
   // The thermostat cluster of this device. Throws when the endpoint is not available.
@@ -175,6 +207,46 @@ class EmmaDevice extends ZigBeeDevice {
       report: 'systemMode',
       getOpts: REPORTING_OPTS,
     });
+  }
+
+  // Heat demand: what the Emma is asking for right now.
+  _registerRunningState() {
+    try {
+      this._getThermostatCluster().on('attr.thermostatRunningState', (value) => {
+        this._setRunningState(parseRunningState(value));
+      });
+    } catch (err) {
+      this.error('Failed to listen for running state reports', err);
+    }
+  }
+
+  async _setRunningState(state) {
+    if (!state) return;
+    const previous = this.getCapabilityValue('emma_running_state');
+    if (previous === state) return;
+
+    await this.setCapabilityValue('emma_running_state', state)
+      .catch((err) => this.error('Failed to set emma_running_state', err));
+
+    // Don't fire Flows for the very first value after a restart.
+    if (previous === null || previous === undefined) return;
+
+    this.log(`Heat demand: ${previous} -> ${state}`);
+    const trigger = (id, tokens) => this.homey.flow.getDeviceTriggerCard(id)
+      .trigger(this, tokens)
+      .catch((err) => this.error(`Failed to trigger ${id}`, err));
+
+    trigger('running_state_changed', { state });
+    if (state === 'heating') trigger('heat_demand_started');
+    if (previous === 'heating') trigger('heat_demand_stopped');
+  }
+
+  isHeating() {
+    return this.getCapabilityValue('emma_running_state') === 'heating';
+  }
+
+  isCooling() {
+    return this.getCapabilityValue('emma_running_state') === 'cooling';
   }
 
   _registerMeasureBattery() {
@@ -278,11 +350,35 @@ class EmmaDevice extends ZigBeeDevice {
         maxInterval: 300,
         minChange: 0,
       },
+      {
+        endpointId: 1,
+        cluster: CLUSTER.THERMOSTAT,
+        attributeName: 'thermostatRunningState',
+        minInterval: 1,
+        maxInterval: 870,
+      },
     ])
       .catch((err) => this.error('Failed to configure thermostat reporting', err));
 
     // Humidity and battery reporting are configured by the device itself,
     // no additional configuration needed (device rejects INVALID_VALUE).
+  }
+
+  _startPolling() {
+    if (this._pollTimer) this.homey.clearInterval(this._pollTimer);
+    this._pollTimer = this.homey.setInterval(() => {
+      this._poll().catch((err) => this.error('Poll failed', err));
+    }, POLL_MS);
+    this._poll().catch((err) => this.error('Poll failed', err));
+  }
+
+  async _poll() {
+    // A battery unit sleeps; it reports by itself.
+    if (this.hasCapability('measure_battery')) return;
+    const attrs = await this._getThermostatCluster().readAttributes(['thermostatRunningState']);
+    if (attrs.thermostatRunningState !== undefined) {
+      await this._setRunningState(parseRunningState(attrs.thermostatRunningState));
+    }
   }
 
   async _readInitialState() {
@@ -291,6 +387,7 @@ class EmmaDevice extends ZigBeeDevice {
         'systemMode',
         HEATING_SETPOINT,
         COOLING_SETPOINT,
+        'thermostatRunningState',
       ]);
 
       if (attrs.systemMode !== undefined) {
@@ -304,6 +401,10 @@ class EmmaDevice extends ZigBeeDevice {
       const setpoint = attrs[this._getActiveSetpointAttribute()];
       if (setpoint !== undefined) {
         await this.setCapabilityValue('target_temperature', parseTemperature(setpoint));
+      }
+
+      if (attrs.thermostatRunningState !== undefined) {
+        await this._setRunningState(parseRunningState(attrs.thermostatRunningState));
       }
     } catch (err) {
       this.error('Failed to read initial state', err);
@@ -365,6 +466,7 @@ class EmmaDevice extends ZigBeeDevice {
 
   onDeleted() {
     if (this._outdoorTimer) this.homey.clearInterval(this._outdoorTimer);
+    if (this._pollTimer) this.homey.clearInterval(this._pollTimer);
   }
 
   async onSettings({ newSettings, changedKeys }) {

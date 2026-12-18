@@ -13,6 +13,7 @@ FEATURES
 - Battery level, only for units that actually have a battery. A wired Emma that is powered through OpenTherm has no battery, so the battery level is hidden instead of showing 0%. If your Emma has no batteries but still shows a level, turn on "Hide battery level" in the device settings.
 - Outdoor weather on the display: show an outdoor temperature and weather icon with a Flow card
 - Temperature calibration: correct the temperature sensor with an offset of -2.5 to +2.5 degrees Celsius (in the device settings)
+- Heat demand: see whether the Emma is asking for heat or cooling right now, with Flow cards for when it starts and stops
 
 HOW TO ADD YOUR EMMA
 1. In the Homey app, go to Devices, then Add Device, and choose Plugwise.
