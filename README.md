@@ -9,6 +9,7 @@ The Emma is a smart wired thermostat that connects via Zigbee and controls your 
 | Device | Model | Connection |
 |--------|-------|------------|
 | Emma Wired (Pro / Essential) | 170-01 | Zigbee |
+| Emma Wireless                | 170-01 | Zigbee |
 
 ## Features
 
@@ -17,6 +18,7 @@ The Emma is a smart wired thermostat that connects via Zigbee and controls your 
 - **Humidity** - Read relative humidity
 - **Thermostat mode** - Switch between Off, Heat, and Cool
 - **Battery level** - Monitor battery percentage. Wired units without a battery (powered via OpenTherm) automatically hide this capability instead of showing 0%. If your Emma has no batteries but still shows a level, turn on `Hide battery level` in the device settings
+- **Outdoor weather on the display** - Show an outdoor temperature and weather icon with a Flow card
 - **Temperature calibration** - Adjust the temperature sensor offset (-2.5 to +2.5 °C)
 
 Heating and cooling use separate setpoints, so switching modes will show the corresponding target temperature.
@@ -52,6 +54,10 @@ homey app validate
 ```
 
 ## Changelog
+
+### 1.1.0 (2026-12-16)
+- New Flow card `Show [temperature] °C and [icon] on the display`: writes the Plugwise attributes 0x0050 (outdoor temperature) and 0x0048 (weather icon), manufacturer code 0x1172, as defined in zigbee-herdsman-converters for model 170-01. The Emma clears the value after 60 minutes, so the app re-sends it every 30 minutes for up to 3 hours
+- Bump version to 1.1.0 and add a 1.1.0 entry to `.homeychangelog.json`
 
 ### 1.0.12 (2026-12-16)
 - Upgrade ESLint from 9 to 10 (ESLint 9 is no longer supported and npm showed a deprecation warning). Run `npm install` once to refresh `package-lock.json`
@@ -125,3 +131,4 @@ homey app validate
 
 - Paul Persoon-van Klooster (author)
 - Dennis Smink (original developer)
+- Henry (henisa), outdoor weather on the display
