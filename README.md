@@ -55,6 +55,10 @@ homey app validate
 
 ## Changelog
 
+### 1.1.3 (2026-12-19)
+
+- Added a short quick guide to the store description and to the device settings
+
 ### 1.1.2 (2026-12-18)
 
 - App and device icons now share the same style (same ring, display and line thickness)

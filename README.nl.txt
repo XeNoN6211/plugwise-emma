@@ -14,6 +14,12 @@ FUNCTIES
 - Weer op het scherm: toon een buitentemperatuur en weericoon met een Flow-kaart
 - Temperatuurcalibratie: corrigeer de temperatuursensor met een afwijking van -2,5 tot +2,5 graden Celsius (bij de apparaatinstellingen)
 
+SNELLE HANDLEIDING
+- Wijzig de gewenste temperatuur en de modus (Uit, Verwarmen, Koelen) op de apparaattegel. Verwarmen en koelen hebben elk een eigen setpoint.
+- Weer op het scherm: kies in een Flow bij Dan je Emma en gebruik "Toon [temperatuur] °C en [icoon] op het scherm". Vul de temperatuur in en kies een weericoon.
+- De Emma wist de buitentemperatuur na 60 minuten. De app stuurt de laatste waarde elke 30 minuten opnieuw, tot 3 uur lang. Laat een Flow de kaart dus minstens elk half uur tot elk uur uitvoeren (bijvoorbeeld elke 30 minuten, met de temperatuur uit je weer-app).
+- Klopt de temperatuur niet? Gebruik de calibratie in de apparaatinstellingen. Toont een bedrade Emma een batterijniveau? Zet dan "Batterijniveau verbergen" aan.
+
 JE EMMA TOEVOEGEN
 1. Ga in de Homey-app naar Apparaten, dan Apparaat toevoegen, en kies Plugwise.
 2. Selecteer Emma Wired.
