@@ -55,6 +55,10 @@ homey app validate
 
 ## Changelog
 
+### 1.1.4 (2026-12-20)
+
+- The quick guide now has its own page in the app settings, instead of in the device settings
+
 ### 1.1.3 (2026-12-19)
 
 - Added a short quick guide to the store description and to the device settings
