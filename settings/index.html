@@ -45,45 +45,11 @@
     </p>
 
     <script type="text/javascript">
-      var TEXTS = {
-        en: {
-          title: 'Plugwise Emma: quick guide',
-          intro: 'The most important tips for your Emma.',
-          h_basic: 'Daily use',
-          basic1: 'Change the target temperature and the mode (Off, Heat, Cool) on the device tile.',
-          basic2: 'Heating and cooling have their own setpoints, so the target temperature changes when you switch modes.',
-          h_weather: 'Weather on the display',
-          weather1: 'In a Flow, choose Then, pick your Emma and use "Show [temperature] °C and [icon] on the display".',
-          weather2: 'Fill in the outdoor temperature (for example from your weather app) and pick a weather icon.',
-          weather3: 'The Emma clears the value after 60 minutes. The app sends the last value again every 30 minutes for up to 3 hours, so let a Flow run the card at least every 30 to 60 minutes.',
-          h_settings: 'Device settings',
-          settings1: 'Temperature calibration: correct the sensor with an offset of -2.5 to +2.5 °C.',
-          settings2: 'Hide battery level: turn this on if your wired Emma has no batteries but still shows a battery level.',
-          h_help: 'Questions or problems?'
-        },
-        nl: {
-          title: 'Plugwise Emma: snelle handleiding',
-          intro: 'De belangrijkste tips voor je Emma.',
-          h_basic: 'Dagelijks gebruik',
-          basic1: 'Wijzig de gewenste temperatuur en de modus (Uit, Verwarmen, Koelen) op de apparaattegel.',
-          basic2: 'Verwarmen en koelen hebben elk een eigen setpoint, dus de gewenste temperatuur verandert als je van modus wisselt.',
-          h_weather: 'Weer op het scherm',
-          weather1: 'Kies in een Flow bij Dan je Emma en gebruik "Toon [temperatuur] °C en [icoon] op het scherm".',
-          weather2: 'Vul de buitentemperatuur in (bijvoorbeeld uit je weer-app) en kies een weericoon.',
-          weather3: 'De Emma wist de waarde na 60 minuten. De app stuurt de laatste waarde elke 30 minuten opnieuw, tot 3 uur lang. Laat een Flow de kaart dus minstens elke 30 tot 60 minuten uitvoeren.',
-          h_settings: 'Apparaatinstellingen',
-          settings1: 'Temperatuurcalibratie: corrigeer de sensor met een afwijking van -2,5 tot +2,5 °C.',
-          settings2: 'Batterijniveau verbergen: zet dit aan als je bedrade Emma geen batterijen heeft maar toch een batterijniveau toont.',
-          h_help: 'Vragen of problemen?'
-        }
-      };
-
+      // Texts live in /locales/en.json and /locales/nl.json (key "guide.*").
+      // Homey.__() picks the language of the Homey app and falls back to English.
       function onHomeyReady(Homey) {
-        var lang = 'en';
-        try { lang = (Homey.getLanguage() || 'en').slice(0, 2); } catch (e) { /* keep default */ }
-        var texts = TEXTS[lang] || TEXTS.en;
         document.querySelectorAll('[data-t]').forEach(function (el) {
-          el.textContent = texts[el.getAttribute('data-t')] || '';
+          el.textContent = Homey.__('guide.' + el.getAttribute('data-t'));
         });
         Homey.ready();
       }

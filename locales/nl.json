@@ -3,5 +3,20 @@
     "emma": {
       "name": "Emma Wired"
     }
+  },
+  "guide": {
+    "title": "Plugwise Emma: snelle handleiding",
+    "intro": "De belangrijkste tips voor je Emma.",
+    "h_basic": "Dagelijks gebruik",
+    "basic1": "Wijzig de gewenste temperatuur en de modus (Uit, Verwarmen, Koelen) op de apparaattegel.",
+    "basic2": "Verwarmen en koelen hebben elk een eigen setpoint, dus de gewenste temperatuur verandert als je van modus wisselt.",
+    "h_weather": "Weer op het scherm",
+    "weather1": "Kies in een Flow bij Dan je Emma en gebruik \"Toon [temperatuur] °C en [icoon] op het scherm\".",
+    "weather2": "Vul de buitentemperatuur in (bijvoorbeeld uit je weer-app) en kies een weericoon.",
+    "weather3": "De Emma wist de waarde na 60 minuten. De app stuurt de laatste waarde elke 30 minuten opnieuw, tot 3 uur lang. Laat een Flow de kaart dus minstens elke 30 tot 60 minuten uitvoeren.",
+    "h_settings": "Apparaatinstellingen",
+    "settings1": "Temperatuurcalibratie: corrigeer de sensor met een afwijking van -2,5 tot +2,5 °C.",
+    "settings2": "Batterijniveau verbergen: zet dit aan als je bedrade Emma geen batterijen heeft maar toch een batterijniveau toont.",
+    "h_help": "Vragen of problemen?"
   }
 }

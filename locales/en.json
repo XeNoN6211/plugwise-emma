@@ -3,5 +3,20 @@
     "emma": {
       "name": "Emma Wired"
     }
+  },
+  "guide": {
+    "title": "Plugwise Emma: quick guide",
+    "intro": "The most important tips for your Emma.",
+    "h_basic": "Daily use",
+    "basic1": "Change the target temperature and the mode (Off, Heat, Cool) on the device tile.",
+    "basic2": "Heating and cooling have their own setpoints, so the target temperature changes when you switch modes.",
+    "h_weather": "Weather on the display",
+    "weather1": "In a Flow, choose Then, pick your Emma and use \"Show [temperature] °C and [icon] on the display\".",
+    "weather2": "Fill in the outdoor temperature (for example from your weather app) and pick a weather icon.",
+    "weather3": "The Emma clears the value after 60 minutes. The app sends the last value again every 30 minutes for up to 3 hours, so let a Flow run the card at least every 30 to 60 minutes.",
+    "h_settings": "Device settings",
+    "settings1": "Temperature calibration: correct the sensor with an offset of -2.5 to +2.5 °C.",
+    "settings2": "Hide battery level: turn this on if your wired Emma has no batteries but still shows a battery level.",
+    "h_help": "Questions or problems?"
   }
 }
