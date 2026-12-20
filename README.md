@@ -55,6 +55,10 @@ homey app validate
 
 ## Changelog
 
+### 1.1.5 (2026-12-20)
+
+- The quick guide in the app settings now follows the language of your Homey app
+
 ### 1.1.4 (2026-12-20)
 
 - The quick guide now has its own page in the app settings, instead of in the device settings
