@@ -14,6 +14,12 @@ FEATURES
 - Outdoor weather on the display: show an outdoor temperature and weather icon with a Flow card
 - Temperature calibration: correct the temperature sensor with an offset of -2.5 to +2.5 degrees Celsius (in the device settings)
 
+QUICK GUIDE
+- Change the target temperature and the mode (Off, Heat, Cool) on the device tile. Heating and cooling have their own setpoints.
+- Weather on the display: in a Flow, choose Then, pick your Emma and use "Show [temperature] °C and [icon] on the display". Fill in the temperature and pick a weather icon.
+- The Emma clears the outdoor temperature after 60 minutes. The app sends the last value again every 30 minutes for up to 3 hours, so let a Flow run the card at least every 30 to 60 minutes (for example every 30 minutes, with the temperature from your weather app).
+- Wrong temperature? Use the calibration offset in the device settings. Battery level shown on a wired Emma? Turn on "Hide battery level".
+
 HOW TO ADD YOUR EMMA
 1. In the Homey app, go to Devices, then Add Device, and choose Plugwise.
 2. Select Emma Wired.
