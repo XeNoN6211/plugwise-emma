@@ -73,5 +73,9 @@
   "1.1.5": {
     "en": "The quick guide in the app settings now follows the language of your Homey app.",
     "nl": "De snelle handleiding bij de app-instellingen volgt nu de taal van je Homey-app."
+  },
+  "1.1.6": {
+    "en": "New short description for the App Store, and the weather card now accepts at most 49 °C, the highest value the Emma display can show.",
+    "nl": "Nieuwe korte beschrijving voor de App Store, en de weerkaart accepteert nu maximaal 49 °C, de hoogste waarde die het Emma-scherm kan tonen."
   }
 }

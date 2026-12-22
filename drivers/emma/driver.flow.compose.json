@@ -19,7 +19,7 @@
           "type": "number",
           "name": "temperature",
           "min": -50,
-          "max": 50,
+          "max": 49,
           "step": 0.1,
           "placeholder": { "en": "Temperature", "nl": "Temperatuur" }
         },

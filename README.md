@@ -55,6 +55,11 @@ homey app validate
 
 ## Changelog
 
+### 1.1.6 (2026-12-22)
+
+- New short description for the App Store
+- The weather card now accepts at most 49 °C, the highest value the Emma display can show
+
 ### 1.1.5 (2026-12-20)
 
 - The quick guide in the app settings now follows the language of your Homey app
