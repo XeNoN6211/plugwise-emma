@@ -326,7 +326,7 @@ class EmmaDevice extends ZigBeeDevice {
 
   /**
    * Show an outdoor temperature and weather icon on the Emma's home screen.
-   * @param {number} temperature °C, -50 to 50
+   * @param {number} temperature °C, -50 to 49 (the Emma display shows 49 at most)
    * @param {string} icon one of the keys of WEATHER_ICONS
    */
   async setOutdoorWeather(temperature, icon) {
@@ -336,7 +336,7 @@ class EmmaDevice extends ZigBeeDevice {
     if (!Object.prototype.hasOwnProperty.call(WEATHER_ICONS, icon)) {
       throw new Error(`Unknown weather icon: ${icon}`);
     }
-    const value = Math.round(Math.min(50, Math.max(-50, temperature)) * 100);
+    const value = Math.round(Math.min(49, Math.max(-50, temperature)) * 100);
     this._outdoor = { value, icon, ts: Date.now() };
     await this._writeOutdoorWeather();
     this._scheduleOutdoorResend();
