@@ -55,6 +55,10 @@ homey app validate
 
 ## Changelog
 
+### 1.1.7 (2026-12-25)
+
+- New photo of the Emma in a living room for the app images in the App Store
+
 ### 1.1.6 (2026-12-22)
 
 - New short description for the App Store
