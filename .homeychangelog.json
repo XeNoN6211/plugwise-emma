@@ -81,5 +81,9 @@
   "1.1.7": {
     "en": "New photo of the Emma in a living room for the app images in the App Store.",
     "nl": "Nieuwe foto van de Emma in een woonkamer voor de app-afbeeldingen in de App Store."
+  },
+  "1.1.8": {
+    "en": "Changes based on feedback from the Homey review team: a shorter store text, a new slogan, a new app icon and a more accurate driver icon.",
+    "nl": "Aanpassingen op basis van feedback van het Homey-reviewteam: een kortere winkeltekst, een nieuwe slogan, een nieuw app-icoon en een nauwkeuriger driver-icoon."
   }
 }

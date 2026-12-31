@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
   <circle cx="480" cy="480" r="440" fill="none" stroke="#000" stroke-width="40"/>
-  <rect x="200" y="330" width="560" height="300" rx="110" ry="110" fill="none" stroke="#000" stroke-width="32"/>
+  <circle cx="480" cy="480" r="372" fill="none" stroke="#000" stroke-width="24"/>
+  <path d="M300 326 H660 C716 326 750 410 750 480 C750 550 716 634 660 634 H300 C244 634 210 550 210 480 C210 410 244 326 300 326 Z" fill="none" stroke="#000" stroke-width="32" stroke-linejoin="round"/>
   <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="28">
-    <path d="M400 230 H560"/>
-    <path d="M300 450 H560"/>
-    <path d="M300 530 H440"/>
-    <path d="M640 410 H700 M670 380 V440"/>
-    <path d="M640 560 H700"/>
-    <path d="M420 740 H540"/>
+    <path d="M410 235 H550"/>
+    <path d="M320 450 H530"/>
+    <path d="M320 530 H450"/>
+    <path d="M610 410 H670 M640 380 V440"/>
+    <path d="M610 560 H670"/>
   </g>
 </svg>

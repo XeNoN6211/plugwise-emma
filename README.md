@@ -55,6 +55,12 @@ homey app validate
 
 ## Changelog
 
+### 1.1.8 (2026-12-31)
+
+- Shorter store texts (README.txt and README.nl.txt), without lists or setup steps
+- New slogan as description
+- New app icon (flame and snowflake); the driver icon is more accurate to the real Emma
+
 ### 1.1.7 (2026-12-25)
 
 - New photo of the Emma in a living room for the app images in the App Store
