@@ -11,8 +11,8 @@
         "nl": "Toon [[temperature]] °C en [[icon]] op het scherm"
       },
       "hint": {
-        "en": "The Emma clears the outdoor temperature after 60 minutes. The app re-sends the last value every 30 minutes for up to 3 hours; run this card at least every few hours.",
-        "nl": "De Emma wist de buitentemperatuur na 60 minuten. De app stuurt de laatste waarde elke 30 minuten opnieuw, tot 3 uur lang; voer deze kaart minstens om de paar uur uit."
+        "en": "The Emma clears the outdoor temperature after 60 minutes. The app re-sends the last value every 30 minutes for up to 3 hours, so let a Flow run this card at least every 30 to 60 minutes.",
+        "nl": "De Emma wist de buitentemperatuur na 60 minuten. De app stuurt de laatste waarde elke 30 minuten opnieuw, tot 3 uur lang. Laat een Flow deze kaart dus minstens elke 30 tot 60 minuten uitvoeren."
       },
       "args": [
         {

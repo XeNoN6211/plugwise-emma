@@ -60,6 +60,10 @@ homey app validate
 
 - New dashboard widgets `Emma compact` and `Emma dial`: room temperature, target temperature, mode, humidity and the outdoor weather from the Flow card
 - The widgets show a flame when the Emma asks for heat and a snowflake when it asks for cooling (`thermostatRunningState`, found by Henry (henisa))
+- Fix: in cool mode the target temperature could jump to the heating setpoint
+- Fix: the target temperature now follows right away when the mode is changed on the Emma itself
+- Fix: a change that the Emma does not receive or refuses now shows an error, instead of looking successful
+- Fix: clean up all Zigbee listeners when the device is removed
 - Refresh `package-lock.json`: it now matches `package.json` (ESLint 10), so `npm ci` works again
 
 ### 1.1.8 (2026-12-31)

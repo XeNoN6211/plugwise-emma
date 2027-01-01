@@ -10,32 +10,11 @@ const { WEATHER_ICONS } = require('../../lib/PlugwiseThermostatCluster');
 const OUTDOOR_RESEND_MS = 30 * 60 * 1000;
 const OUTDOOR_KEEP_MS = 3 * 60 * 60 * 1000;
 
-const SYSTEM_MODE = {
-  off: 0,
-  auto: 1,
-  cool: 3,
-  heat: 4,
-};
-
-const SYSTEM_MODE_NAMES = {
-  0: 'off',
-  1: 'auto',
-  3: 'cool',
-  4: 'heat',
-};
+// The modes of the thermostat_mode capability; zigbee-clusters uses the same names.
+const MODES = ['off', 'heat', 'cool'];
 
 const HEATING_SETPOINT = 'occupiedHeatingSetpoint';
 const COOLING_SETPOINT = 'occupiedCoolingSetpoint';
-
-// Maps both numeric and string values from the Zigbee cluster to Homey mode strings
-function parseSystemMode(value) {
-  if (typeof value === 'string') {
-    // zigbee-clusters returns enum strings like 'cool', 'heat', 'off'
-    return Object.prototype.hasOwnProperty.call(SYSTEM_MODE, value) ? value : null;
-  }
-  // Numeric values from readAttributes
-  return SYSTEM_MODE_NAMES[value] || null;
-}
 
 // Zigbee reports temperatures in 0.01 °C; Homey shows them with 0.1 °C precision.
 function parseTemperature(value) {
@@ -59,7 +38,6 @@ const DEMAND_POLL_MS = 5 * 60 * 1000;
 
 // Values shown in the dashboard widgets; a change is sent to them right away.
 const WIDGET_CAPABILITIES = ['target_temperature', 'measure_temperature', 'measure_humidity', 'thermostat_mode'];
-const WIDGET_MODES = ['off', 'heat', 'cool'];
 
 // What the Emma is asking for right now: 'heat', 'cool' or 'idle'. Null when unknown.
 function parseDemand(bitmap) {
@@ -79,7 +57,8 @@ class EmmaDevice extends ZigBeeDevice {
   async onNodeInit({ zclNode }) {
     await super.onNodeInit({ zclNode });
 
-    this._currentMode = 'heat';
+    // The last known mode, until the Emma has answered.
+    this._currentMode = this.getCapabilityValue('thermostat_mode') || 'heat';
     this._demand = null;
 
     // Register all capabilities synchronously (no awaiting Zigbee calls)
@@ -93,7 +72,7 @@ class EmmaDevice extends ZigBeeDevice {
     this._configureReporting();
 
     // Read initial state in the background
-    this._readInitialState().catch((err) => this.error('Failed to read initial state', err));
+    this._readInitialState();
 
     // Add the battery capability only on units that really have a battery
     this._updateBatterySupport().catch((err) => this.error('Failed to update battery support', err));
@@ -113,28 +92,46 @@ class EmmaDevice extends ZigBeeDevice {
     return this._currentMode === 'cool' ? COOLING_SETPOINT : HEATING_SETPOINT;
   }
 
-  // Stores a mode reported by the device and returns the value for the capability.
-  _parseMode(value) {
-    const mode = parseSystemMode(value);
-    if (mode) {
-      this._currentMode = mode;
-    }
-    return mode || 'heat';
+  // Writes thermostat attributes. Throws when the Emma does not answer or refuses a value.
+  async _writeThermostat(attributes) {
+    const response = await this._getThermostatCluster().writeAttributes(attributes);
+    const results = (response && response.attributes) || [];
+    const failed = results.find(({ status }) => typeof status === 'string' && status !== 'SUCCESS');
+    if (failed) throw new Error(`The Emma refused the change (${failed.status})`);
+  }
+
+  async _writeSetpoint(value) {
+    await this._writeThermostat({ [this._getActiveSetpointAttribute()]: Math.round(value * 100) });
+  }
+
+  async _writeMode(mode) {
+    await this._writeThermostat({ systemMode: mode });
+    this._currentMode = mode;
+  }
+
+  // Handles a mode reported by the device. Null (ignored) for a mode the capability does not have.
+  _parseMode(mode) {
+    if (!MODES.includes(mode)) return null;
+    const changed = mode !== this._currentMode;
+    this._currentMode = mode;
+    if (changed && mode !== 'off') this._readActiveSetpoint();
+    return mode;
   }
 
   _registerTargetTemperature() {
+    // In cool mode the capability shows the cooling setpoint, so ignore the heating one (null).
+    const parser = (value) => (this._currentMode === 'cool' ? null : parseTemperature(value));
+
     this.registerCapability('target_temperature', CLUSTER.THERMOSTAT, {
       set: HEATING_SETPOINT,
-      setParser: (value) => {
-        this._getThermostatCluster()
-          .writeAttributes({ [this._getActiveSetpointAttribute()]: Math.round(value * 100) })
-          .catch((err) => this.error('Failed to write setpoint', err));
-
+      // Writes the setpoint itself; null tells homey-zigbeedriver that there is nothing left to send.
+      setParser: async (value) => {
+        await this._writeSetpoint(value);
         return null;
       },
       get: HEATING_SETPOINT,
-      getParser: parseTemperature,
-      reportParser: parseTemperature,
+      getParser: parser,
+      reportParser: parser,
       report: HEATING_SETPOINT,
       getOpts: REPORTING_OPTS,
     });
@@ -177,14 +174,10 @@ class EmmaDevice extends ZigBeeDevice {
   _registerThermostatMode() {
     this.registerCapability('thermostat_mode', CLUSTER.THERMOSTAT, {
       set: 'systemMode',
-      setParser: (value) => {
-        this._currentMode = value;
-
-        this._getThermostatCluster()
-          .writeAttributes({ systemMode: SYSTEM_MODE[value] })
-          .then(() => (value !== 'off' ? this._readActiveSetpoint() : null))
-          .catch((err) => this.error('Failed to write systemMode', err));
-
+      setParser: async (value) => {
+        await this._writeMode(value);
+        // Heating and cooling have their own setpoint. Read it in the background, so Homey does not wait.
+        if (value !== 'off') this._readActiveSetpoint();
         return null;
       },
       get: 'systemMode',
@@ -203,7 +196,6 @@ class EmmaDevice extends ZigBeeDevice {
       this.error('Failed to listen for heat demand reports', err);
     }
 
-    this._readDemand().catch((err) => this.error('Failed to read heat demand', err));
     this._demandTimer = this.homey.setInterval(() => {
       if (this.hasCapability('measure_battery')) return;
       this._readDemand().catch((err) => this.error('Failed to read heat demand', err));
@@ -347,14 +339,14 @@ class EmmaDevice extends ZigBeeDevice {
         'systemMode',
         HEATING_SETPOINT,
         COOLING_SETPOINT,
+        'thermostatRunningState',
       ]);
 
-      if (attrs.systemMode !== undefined) {
-        const mode = parseSystemMode(attrs.systemMode);
-        if (mode) {
-          this._currentMode = mode;
-          await this.setCapabilityValue('thermostat_mode', mode);
-        }
+      this._setDemand(attrs.thermostatRunningState);
+
+      if (MODES.includes(attrs.systemMode)) {
+        this._currentMode = attrs.systemMode;
+        await this.setCapabilityValue('thermostat_mode', attrs.systemMode);
       }
 
       const setpoint = attrs[this._getActiveSetpointAttribute()];
@@ -394,15 +386,16 @@ class EmmaDevice extends ZigBeeDevice {
     }
     const value = Math.round(Math.min(49, Math.max(-50, temperature)) * 100);
     this._outdoor = { value, icon, ts: Date.now() };
-    await this._writeOutdoorWeather();
+    // Schedule first, so the value is sent again later when the Emma does not answer now.
     this._scheduleOutdoorResend();
     this._notifyWidgets();
+    await this._writeOutdoorWeather();
   }
 
   async _writeOutdoorWeather() {
     if (!this._outdoor) return;
     // Both attributes are Plugwise-specific (same manufacturer code), so one write frame.
-    await this._getThermostatCluster().writeAttributes({
+    await this._writeThermostat({
       plugwiseOutdoorTemp: this._outdoor.value,
       plugwiseWeatherIcon: this._outdoor.icon,
     });
@@ -443,21 +436,18 @@ class EmmaDevice extends ZigBeeDevice {
     };
   }
 
-  // Unlike the capability listeners, these wait for the Emma, so a widget can show that a change failed.
   async setTargetFromWidget(value) {
     const { min, max } = this.getWidgetState();
     if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) {
       throw new Error('Invalid target temperature');
     }
-    await this._getThermostatCluster()
-      .writeAttributes({ [this._getActiveSetpointAttribute()]: Math.round(value * 100) });
+    await this._writeSetpoint(value);
     await this.setCapabilityValue('target_temperature', value);
   }
 
   async setModeFromWidget(mode) {
-    if (!WIDGET_MODES.includes(mode)) throw new Error('Invalid mode');
-    await this._getThermostatCluster().writeAttributes({ systemMode: SYSTEM_MODE[mode] });
-    this._currentMode = mode;
+    if (!MODES.includes(mode)) throw new Error('Invalid mode');
+    await this._writeMode(mode);
     await this.setCapabilityValue('thermostat_mode', mode);
     if (mode !== 'off') await this._readActiveSetpoint();
   }
@@ -475,24 +465,22 @@ class EmmaDevice extends ZigBeeDevice {
   }
 
   onDeleted() {
+    super.onDeleted();
     if (this._outdoorTimer) this.homey.clearInterval(this._outdoorTimer);
     if (this._demandTimer) this.homey.clearInterval(this._demandTimer);
   }
 
   async onSettings({ newSettings, changedKeys }) {
+    if (changedKeys.includes('temperature_calibration')) {
+      // An error is shown in Homey, and the setting keeps its old value.
+      await this._writeThermostat({
+        localTemperatureCalibration: Math.round(newSettings.temperature_calibration * 10),
+      });
+    }
+
     if (changedKeys.includes('hide_battery')) {
       this._updateBatterySupport(newSettings.hide_battery)
         .catch((err) => this.error('Failed to update battery support', err));
-    }
-
-    if (changedKeys.includes('temperature_calibration')) {
-      try {
-        await this._getThermostatCluster().writeAttributes({
-          localTemperatureCalibration: Math.round(newSettings.temperature_calibration * 10),
-        });
-      } catch (err) {
-        this.error('Failed to write temperature calibration', err);
-      }
     }
   }
 
