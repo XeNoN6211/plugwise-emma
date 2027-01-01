@@ -85,5 +85,9 @@
   "1.1.8": {
     "en": "Changes based on feedback from the Homey review team: a shorter store text, a new slogan, a new app icon and a more accurate driver icon.",
     "nl": "Aanpassingen op basis van feedback van het Homey-reviewteam: een kortere winkeltekst, een nieuwe slogan, een nieuw app-icoon en een nauwkeuriger driver-icoon."
+  },
+  "1.2.0": {
+    "en": "Two new dashboard widgets for your Emma: a compact one and a large round one. See the temperature, humidity and outdoor weather, and change the target temperature and mode.",
+    "nl": "Twee nieuwe dashboardwidgets voor je Emma: een compacte en een grote ronde. Bekijk de temperatuur, luchtvochtigheid en het buitenweer, en wijzig de gewenste temperatuur en modus."
   }
 }

@@ -53,6 +53,10 @@ function parseBatteryPercentage(value) {
   return Math.min(100, Math.round(value / 2));
 }
 
+// Values shown in the dashboard widgets; a change is sent to them right away.
+const WIDGET_CAPABILITIES = ['target_temperature', 'measure_temperature', 'measure_humidity', 'thermostat_mode'];
+const WIDGET_MODES = ['off', 'heat', 'cool'];
+
 const REPORTING_OPTS = {
   getOnStart: true,
   getOnOnline: true,
@@ -340,6 +344,7 @@ class EmmaDevice extends ZigBeeDevice {
     this._outdoor = { value, icon, ts: Date.now() };
     await this._writeOutdoorWeather();
     this._scheduleOutdoorResend();
+    this._notifyWidgets();
   }
 
   async _writeOutdoorWeather() {
@@ -349,6 +354,59 @@ class EmmaDevice extends ZigBeeDevice {
       plugwiseOutdoorTemp: this._outdoor.value,
       plugwiseWeatherIcon: this._outdoor.icon,
     });
+  }
+
+  // Tells the dashboard widgets that something changed, so they read the state again.
+  _notifyWidgets() {
+    Promise.resolve(this.homey.api.realtime('emma_changed', null))
+      .catch((err) => this.error('Failed to update the widgets', err));
+  }
+
+  async setCapabilityValue(capabilityId, value) {
+    const changed = WIDGET_CAPABILITIES.includes(capabilityId) && this.getCapabilityValue(capabilityId) !== value;
+    await super.setCapabilityValue(capabilityId, value);
+    if (changed) this._notifyWidgets();
+  }
+
+  // Everything a dashboard widget shows.
+  getWidgetState() {
+    const { min = 0, max = 30, step = 0.5 } = this.getCapabilityOptions('target_temperature') || {};
+    const outdoor = this._outdoor && Date.now() - this._outdoor.ts <= OUTDOOR_KEEP_MS
+      ? { temperature: Math.round(this._outdoor.value / 100), icon: this._outdoor.icon }
+      : null;
+
+    return {
+      found: true,
+      available: this.getAvailable(),
+      name: this.getName(),
+      target: this.getCapabilityValue('target_temperature'),
+      temperature: this.getCapabilityValue('measure_temperature'),
+      humidity: this.hasCapability('measure_humidity') ? this.getCapabilityValue('measure_humidity') : null,
+      mode: this.getCapabilityValue('thermostat_mode'),
+      min,
+      max,
+      step,
+      outdoor,
+    };
+  }
+
+  // Unlike the capability listeners, these wait for the Emma, so a widget can show that a change failed.
+  async setTargetFromWidget(value) {
+    const { min, max } = this.getWidgetState();
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) {
+      throw new Error('Invalid target temperature');
+    }
+    await this._getThermostatCluster()
+      .writeAttributes({ [this._getActiveSetpointAttribute()]: Math.round(value * 100) });
+    await this.setCapabilityValue('target_temperature', value);
+  }
+
+  async setModeFromWidget(mode) {
+    if (!WIDGET_MODES.includes(mode)) throw new Error('Invalid mode');
+    await this._getThermostatCluster().writeAttributes({ systemMode: SYSTEM_MODE[mode] });
+    this._currentMode = mode;
+    await this.setCapabilityValue('thermostat_mode', mode);
+    if (mode !== 'off') await this._readActiveSetpoint();
   }
 
   _scheduleOutdoorResend() {

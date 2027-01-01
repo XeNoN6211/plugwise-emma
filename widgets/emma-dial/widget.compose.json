@@ -1,0 +1,29 @@
+{
+  "name": {
+    "en": "Emma dial",
+    "nl": "Emma rond"
+  },
+  "height": 412,
+  "devices": {
+    "type": "app",
+    "singular": true,
+    "filter": {
+      "class": "thermostat"
+    }
+  },
+  "settings": [],
+  "api": {
+    "getState": {
+      "method": "GET",
+      "path": "/state"
+    },
+    "setTarget": {
+      "method": "PUT",
+      "path": "/target"
+    },
+    "setMode": {
+      "method": "PUT",
+      "path": "/mode"
+    }
+  }
+}

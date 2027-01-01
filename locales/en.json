@@ -18,5 +18,18 @@
     "settings1": "Temperature calibration: correct the sensor with an offset of -2.5 to +2.5 °C.",
     "settings2": "Hide battery level: turn this on if your wired Emma has no batteries but still shows a battery level.",
     "h_help": "Questions or problems?"
+  },
+  "widget": {
+    "off": "Off",
+    "heat": "Heat",
+    "cool": "Cool",
+    "target": "Target",
+    "now": "Now",
+    "decimal": ".",
+    "up": "Warmer",
+    "down": "Cooler",
+    "select": "Choose your Emma in the settings of this widget.",
+    "offline": "The Emma is not reachable.",
+    "failed": "That did not work. Try again."
   }
 }
