@@ -30,6 +30,8 @@
     "down": "Kouder",
     "select": "Kies je Emma in de instellingen van deze widget.",
     "offline": "De Emma is niet bereikbaar.",
-    "failed": "Dat is niet gelukt. Probeer het opnieuw."
+    "failed": "Dat is niet gelukt. Probeer het opnieuw.",
+    "demand_heat": "Warmtevraag",
+    "demand_cool": "Koelvraag"
   }
 }

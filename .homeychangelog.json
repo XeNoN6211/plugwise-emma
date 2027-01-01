@@ -87,7 +87,7 @@
     "nl": "Aanpassingen op basis van feedback van het Homey-reviewteam: een kortere winkeltekst, een nieuwe slogan, een nieuw app-icoon en een nauwkeuriger driver-icoon."
   },
   "1.2.0": {
-    "en": "Two new dashboard widgets for your Emma: a compact one and a large round one. See the temperature, humidity and outdoor weather, and change the target temperature and mode.",
-    "nl": "Twee nieuwe dashboardwidgets voor je Emma: een compacte en een grote ronde. Bekijk de temperatuur, luchtvochtigheid en het buitenweer, en wijzig de gewenste temperatuur en modus."
+    "en": "Two new dashboard widgets for your Emma: a compact one and a large round one. See the temperature, humidity, outdoor weather and a flame when the Emma asks for heat, and change the target temperature and mode.",
+    "nl": "Twee nieuwe dashboardwidgets voor je Emma: een compacte en een grote ronde. Bekijk de temperatuur, luchtvochtigheid, het buitenweer en een vlam als de Emma warmte vraagt, en wijzig de gewenste temperatuur en modus."
   }
 }

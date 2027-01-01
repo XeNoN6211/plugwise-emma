@@ -59,6 +59,7 @@ homey app validate
 ### 1.2.0 (2027-01-01)
 
 - New dashboard widgets `Emma compact` and `Emma dial`: room temperature, target temperature, mode, humidity and the outdoor weather from the Flow card
+- The widgets show a flame when the Emma asks for heat and a snowflake when it asks for cooling (`thermostatRunningState`, found by Henry (henisa))
 - Refresh `package-lock.json`: it now matches `package.json` (ESLint 10), so `npm ci` works again
 
 ### 1.1.8 (2026-12-31)

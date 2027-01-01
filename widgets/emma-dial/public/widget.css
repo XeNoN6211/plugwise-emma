@@ -14,6 +14,9 @@ button:disabled { opacity: .4; cursor: default; }
   border-radius: 50%; background: rgba(128, 138, 150, .16); }
 .step svg { width: 24px; height: 24px; stroke-width: 2.2; }
 .step:active:not(:disabled) { background: rgba(128, 138, 150, .32); }
+#demand { display: block; flex-shrink: 0; width: 28px; height: 28px; }
+#demand[data-demand="heat"] { color: #f0761b; }
+#demand[data-demand="cool"] { color: #2f9fe0; }
 .footer { height: 40px; }
 .modes { display: flex; height: 40px; padding: 3px; border-radius: 20px; background: rgba(128, 138, 150, .16); }
 .modes button { flex: 1; min-width: 0; border-radius: 17px; background: none; font-size: 14px;
@@ -25,6 +28,7 @@ button:disabled { opacity: .4; cursor: default; }
   width: 232px; height: 232px; margin: 12px 0; border: 5px solid rgba(128, 138, 150, .3); border-radius: 50%;
   background: rgba(128, 138, 150, .06); }
 .label { font-size: 14px; line-height: 20px; color: var(--homey-text-color-light); }
-.target { font-size: 52px; line-height: 64px; font-weight: 700; }
+.target { font-size: 52px; line-height: 60px; font-weight: 700; }
 .now-line { font-size: 17px; line-height: 24px; color: var(--homey-text-color-light); }
 .row { display: flex; align-items: center; justify-content: space-between; height: 48px; margin-bottom: 12px; }
+#demand { margin-top: 6px; }

@@ -30,6 +30,8 @@
     "down": "Cooler",
     "select": "Choose your Emma in the settings of this widget.",
     "offline": "The Emma is not reachable.",
-    "failed": "That did not work. Try again."
+    "failed": "That did not work. Try again.",
+    "demand_heat": "Asking for heat",
+    "demand_cool": "Asking for cooling"
   }
 }

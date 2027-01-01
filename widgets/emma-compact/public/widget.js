@@ -35,6 +35,13 @@ const WEATHER = {
   snow: `${HIGH_CLOUD}<path d="M8 18v.01M12 17.5v.01M16 18v.01M10 21v.01M14 21v.01"/>`,
 };
 
+// The place where the Emma itself shows its system status.
+const DEMAND = {
+  heat: '<path d="M12 21c-4.2 0-6.5-2.9-6.5-6.2 0-4 3.4-6 3.6-11.3 2.8 1.6 4.3 3.8 4.5 6.3.9-.6 1.4-1.4 1.6-2.4'
+    + ' 2 1.9 3.3 4.4 3.3 7.2C18.5 18.1 16.2 21 12 21Z"/>',
+  cool: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
+};
+
 function onHomeyReady(Homey) {
   const el = (id) => document.getElementById(id);
   const deviceId = Homey.getDeviceIds()[0] || '';
@@ -64,6 +71,12 @@ function onHomeyReady(Homey) {
     const target = pendingTarget === null ? state && state.target : pendingTarget;
     el('target').textContent = degrees(target);
     el('now').textContent = degrees(state && state.temperature);
+
+    // The element keeps its space, so nothing moves when the icon appears.
+    const demand = ok && DEMAND[state.demand] ? state.demand : '';
+    el('demand').innerHTML = DEMAND[demand] || '';
+    el('demand').dataset.demand = demand;
+    el('demand').setAttribute('aria-label', demand ? Homey.__(`widget.demand_${demand}`) : '');
 
     const hasHumidity = Boolean(state) && typeof state.humidity === 'number';
     el('humidity').hidden = !hasHumidity;

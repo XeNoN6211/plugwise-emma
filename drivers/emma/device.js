@@ -53,9 +53,21 @@ function parseBatteryPercentage(value) {
   return Math.min(100, Math.round(value / 2));
 }
 
+// Safety net next to attribute reporting: read the heat demand every few minutes
+// (wired units only, a battery unit sleeps).
+const DEMAND_POLL_MS = 5 * 60 * 1000;
+
 // Values shown in the dashboard widgets; a change is sent to them right away.
 const WIDGET_CAPABILITIES = ['target_temperature', 'measure_temperature', 'measure_humidity', 'thermostat_mode'];
 const WIDGET_MODES = ['off', 'heat', 'cool'];
+
+// What the Emma is asking for right now: 'heat', 'cool' or 'idle'. Null when unknown.
+function parseDemand(bitmap) {
+  if (!bitmap || typeof bitmap !== 'object') return null;
+  if (bitmap.heat || bitmap.heat2) return 'heat';
+  if (bitmap.cool || bitmap.cool2) return 'cool';
+  return 'idle';
+}
 
 const REPORTING_OPTS = {
   getOnStart: true,
@@ -68,12 +80,14 @@ class EmmaDevice extends ZigBeeDevice {
     await super.onNodeInit({ zclNode });
 
     this._currentMode = 'heat';
+    this._demand = null;
 
     // Register all capabilities synchronously (no awaiting Zigbee calls)
     this._registerTargetTemperature();
     this._registerMeasureTemperature();
     this._registerMeasureHumidity();
     this._registerThermostatMode();
+    this._registerDemand();
 
     // Configure attribute reporting in the background (don't block init)
     this._configureReporting();
@@ -181,6 +195,33 @@ class EmmaDevice extends ZigBeeDevice {
     });
   }
 
+  // Heat demand, shown as a flame in the widgets.
+  _registerDemand() {
+    try {
+      this._getThermostatCluster().on('attr.thermostatRunningState', (value) => this._setDemand(value));
+    } catch (err) {
+      this.error('Failed to listen for heat demand reports', err);
+    }
+
+    this._readDemand().catch((err) => this.error('Failed to read heat demand', err));
+    this._demandTimer = this.homey.setInterval(() => {
+      if (this.hasCapability('measure_battery')) return;
+      this._readDemand().catch((err) => this.error('Failed to read heat demand', err));
+    }, DEMAND_POLL_MS);
+  }
+
+  async _readDemand() {
+    const attrs = await this._getThermostatCluster().readAttributes(['thermostatRunningState']);
+    this._setDemand(attrs.thermostatRunningState);
+  }
+
+  _setDemand(value) {
+    const demand = parseDemand(value);
+    if (demand === null || demand === this._demand) return;
+    this._demand = demand;
+    this._notifyWidgets();
+  }
+
   _registerMeasureBattery() {
     if (this._batteryRegistered || !this.hasCapability('measure_battery')) return;
     this._batteryRegistered = true;
@@ -283,7 +324,18 @@ class EmmaDevice extends ZigBeeDevice {
         minChange: 0,
       },
     ])
-      .catch((err) => this.error('Failed to configure thermostat reporting', err));
+      .catch((err) => this.error('Failed to configure thermostat reporting', err))
+      // A separate request, so the reports above keep working if the Emma refuses this one.
+      .then(() => this.configureAttributeReporting([
+        {
+          endpointId: 1,
+          cluster: CLUSTER.THERMOSTAT,
+          attributeName: 'thermostatRunningState',
+          minInterval: 1,
+          maxInterval: 870,
+        },
+      ]))
+      .catch((err) => this.error('Failed to configure heat demand reporting', err));
 
     // Humidity and battery reporting are configured by the device itself,
     // no additional configuration needed (device rejects INVALID_VALUE).
@@ -383,6 +435,7 @@ class EmmaDevice extends ZigBeeDevice {
       temperature: this.getCapabilityValue('measure_temperature'),
       humidity: this.hasCapability('measure_humidity') ? this.getCapabilityValue('measure_humidity') : null,
       mode: this.getCapabilityValue('thermostat_mode'),
+      demand: this._demand,
       min,
       max,
       step,
@@ -423,6 +476,7 @@ class EmmaDevice extends ZigBeeDevice {
 
   onDeleted() {
     if (this._outdoorTimer) this.homey.clearInterval(this._outdoorTimer);
+    if (this._demandTimer) this.homey.clearInterval(this._demandTimer);
   }
 
   async onSettings({ newSettings, changedKeys }) {
