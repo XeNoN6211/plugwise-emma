@@ -1,6 +1,7 @@
 {
   "1.0.0": {
-    "en": "First version!"
+    "en": "First version!",
+    "nl": "Eerste versie!"
   },
   "1.0.1": {
     "en": "Hide the battery capability on wired Emma units that have no battery, and fix battery percentage parsing.",
@@ -85,5 +86,9 @@
   "1.1.8": {
     "en": "Changes based on feedback from the Homey review team: a shorter store text, a new slogan, a new app icon and a more accurate driver icon.",
     "nl": "Aanpassingen op basis van feedback van het Homey-reviewteam: een kortere winkeltekst, een nieuwe slogan, een nieuw app-icoon en een nauwkeuriger driver-icoon."
+  },
+  "1.2.0": {
+    "en": "Two new dashboard widgets for your Emma: a compact one and a large round one. See the temperature, humidity, outdoor weather and a flame when the Emma asks for heat, and change the target temperature and mode. Also fixes the target temperature in cooling mode, and shows an error when a change does not reach the Emma.",
+    "nl": "Twee nieuwe dashboardwidgets voor je Emma: een compacte en een grote ronde. Bekijk de temperatuur, luchtvochtigheid, het buitenweer en een vlam als de Emma warmte vraagt, en wijzig de gewenste temperatuur en modus. Ook is de gewenste temperatuur bij koelen verbeterd, en zie je een foutmelding als een wijziging de Emma niet bereikt."
   }
 }

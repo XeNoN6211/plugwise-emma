@@ -18,5 +18,20 @@
     "settings1": "Temperatuurcalibratie: corrigeer de sensor met een afwijking van -2,5 tot +2,5 °C.",
     "settings2": "Batterijniveau verbergen: zet dit aan als je bedrade Emma geen batterijen heeft maar toch een batterijniveau toont.",
     "h_help": "Vragen of problemen?"
+  },
+  "widget": {
+    "off": "Uit",
+    "heat": "Verwarmen",
+    "cool": "Koelen",
+    "target": "Ingesteld",
+    "now": "Nu",
+    "decimal": ",",
+    "up": "Warmer",
+    "down": "Kouder",
+    "select": "Kies je Emma in de instellingen van deze widget.",
+    "offline": "De Emma is niet bereikbaar.",
+    "failed": "Dat is niet gelukt. Probeer het opnieuw.",
+    "demand_heat": "Warmtevraag",
+    "demand_cool": "Koelvraag"
   }
 }
